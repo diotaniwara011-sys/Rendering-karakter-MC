@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kuis Membantu Sesama</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: #25251f;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(211,166,89,.22), transparent 28%),
+        radial-gradient(circle at 90% 80%, rgba(113,135,91,.18), transparent 30%),
+        #f3f0e8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+/* Ornamen background */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(67,72,52,.12);
+    border-radius: 50%;
+    top: -130px;
+    right: -80px;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(67,72,52,.10);
+    border-radius: 50%;
+    bottom: -100px;
+    left: -80px;
+}
+
+/* Container */
+
+.wrapper {
+    width: 100%;
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Header */
+
+.brand {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.brand-mark {
+    width: 54px;
+    height: 54px;
+    margin: auto;
+    border-radius: 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #59684c;
+    color: #fff;
+
+    font-size: 25px;
+
+    box-shadow:
+        0 10px 25px rgba(67,72,52,.20);
+
+    transform: rotate(-4deg);
+}
+
+.brand-name {
+    margin-top: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #59684c;
+}
+
+/* Card */
+
+.card {
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,.9);
+
+    border-radius: 30px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 25px 60px rgba(53,52,42,.12),
+        0 3px 10px rgba(53,52,42,.05);
+}
+
+/* Intro */
+
+.intro-label {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 30px;
+
+    background: #e8eadf;
+    color: #59684c;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .5px;
+
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #74736c;
+    line-height: 1.65;
+    font-size: 15px;
+}
+
+/* Progress */
+
+.progress-area {
+    margin: 30px 0 28px;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 12px;
+    color: #8a8981;
+    margin-bottom: 9px;
+}
+
+.progress-top strong {
+    color: #59684c;
+}
+
+.progress {
+    width: 100%;
+    height: 6px;
+    background: #e6e4dc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 20%;
+    background: #59684c;
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+/* Question */
+
+.question-box {
+    padding: 25px 0 20px;
+}
+
+.question-number {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    color: #a07a3d;
+
+    margin-bottom: 12px;
+}
+
+.question {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.35;
+}
+
+/* Buttons */
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-top: 15px;
+}
+
+.answer {
+    min-height: 62px;
+
+    border: 1px solid #deddd5;
+    border-radius: 17px;
+
+    background: #faf9f5;
+
+    color: #34342e;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    padding: 13px;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease,
+        border-color .2s ease;
+}
+
+.answer:hover {
+    transform: translateY(-3px);
+
+    background: #fff;
+
+    border-color: #aab19c;
+
+    box-shadow:
+        0 9px 22px rgba(53,52,42,.10);
+}
+
+.answer.yes:hover {
+    background: #edf1e9;
+    border-color: #7b8c6b;
+}
+
+.answer.no:hover {
+    background: #f5eeee;
+    border-color: #c7a9a9;
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+    color: #aaa89f;
+    margin-top: 17px;
+}
+
+/* Ending */
+
+#ending {
+    display: none;
+}
+
+.ending-card {
+    text-align: center;
+}
+
+.ending-symbol {
+    width: 80px;
+    height: 80px;
+
+    margin: 0 auto 22px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e8eadf;
+
+    font-size: 36px;
+
+    box-shadow:
+        inset 0 0 0 8px rgba(255,255,255,.7);
+}
+
+.ending-card h1 {
+    font-size: 34px;
+}
+
+.ending-card p {
+    color: #77766e;
+    line-height: 1.7;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+/* Loading */
+
+.loading {
+    width: 45px;
+    height: 45px;
+
+    border: 3px solid #e2e1d9;
+    border-top-color: #59684c;
+
+    border-radius: 50%;
+
+    margin: 27px auto 18px;
+
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.countdown {
+    font-size: 12px;
+    color: #9a988f;
+}
+
+/* Animasi pertanyaan */
+
+.question-box.animate {
+    animation: questionIn .4s ease;
+}
+
+@keyframes questionIn {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 500px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 27px 22px;
+        border-radius: 25px;
+    }
+
+    h1 {
+        font-size: 31px;
+    }
+
+    .question {
+        font-size: 22px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .answer {
+        min-height: 58px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <div class="brand">
+
+        <div class="brand-mark">
+            🤝
+        </div>
+
+        <div class="brand-name">
+            Membantu Sesama
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <!-- KUIS -->
+
+        <div id="quiz">
+
+            <span class="intro-label">
+                Sebuah pertanyaan kecil
+            </span>
+
+            <h1>
+                Seberapa besar kamu peduli?
+            </h1>
+
+            <p class="description">
+                Jawab lima pertanyaan sederhana berikut.
+                Tidak ada jawaban yang salah.
+            </p>
+
+
+            <div class="progress-area">
+
+                <div class="progress-top">
+                    <span id="progressText">
+                        Pertanyaan 1
+                    </span>
+
+                    <strong id="percentage">
+                        20%
+                    </strong>
+                </div>
+
+                <div class="progress">
+                    <div
+                        class="progress-bar"
+                        id="progressBar">
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div
+                class="question-box"
+                id="questionBox">
+
+                <div
+                    class="question-number"
+                    id="questionNumber">
+                    Pertanyaan 01
+                </div>
+
+                <div
+                    class="question"
+                    id="questionText">
+                    Apakah kamu setuju bahwa membantu orang lain adalah perbuatan yang baik?
+                </div>
+
+            </div>
+
+
+            <div
+                class="answers"
+                id="answerButtons">
+            </div>
+
+
+            <div class="footer">
+                Luangkan sedikit waktumu untuk menjawab.
+            </div>
+
+        </div>
+
+
+        <!-- HALAMAN AKHIR -->
+
+        <div
+            id="ending"
+            class="ending-card">
+
+            <div class="ending-symbol">
+                ❤️
+            </div>
+
+            <h1>
+                Sebuah tugas mulia
+            </h1>
+
+            <p>
+                Kamu akan diberi tugas mulia dengan cara
+                membantu orang yang membutuhkan.
+            </p>
+
+            <p>
+                Karena terkadang, bantuan kecil dari kita
+                bisa menjadi sesuatu yang sangat berarti
+                bagi orang lain.
+            </p>
+
+            <div class="loading"></div>
+
+            <div
+                class="countdown"
+                id="countdown">
+                Bersiap...
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+    {
+        text: "Apakah kamu setuju bahwa membantu orang lain adalah perbuatan yang baik?",
+        yes: "Iya",
+        no: "Tidak"
+    },
+
+    {
+        text: "Apakah kamu bersedia membantu seseorang ketika dia sedang mengalami kesulitan?",
+        yes: "Iya",
+        no: "Tidak"
+    },
+
+    {
+        text: "Kalau ada orang yang membuka donasi atau sumbangan untuk membantu kebutuhan tertentu, apakah kamu mau membantu jika kamu mampu?",
+        yes: "Iya, saya akan membantunya!",
+        no: "Tidak"
+    },
+
+    {
+        text: "Apakah menurutmu bantuan dari banyak orang dapat memberikan dampak positif bagi seseorang yang membutuhkan?",
+        yes: "Iya",
+        no: "Tidak"
+    },
+
+    {
+        text: "Kalau ada kesempatan untuk membantu orang melalui platform Saweria, apakah kamu mau ikut membantu?",
+        yes: "Iya, saya akan membantunya!",
+        no: "Tidak"
+    }
+
+];
+
+
+let currentQuestion = 0;
+
+
+const questionText =
+    document.getElementById("questionText");
+
+const questionNumber =
+    document.getElementById("questionNumber");
+
+const answerButtons =
+    document.getElementById("answerButtons");
+
+const progressBar =
+    document.getElementById("progressBar");
+
+const progressText =
+    document.getElementById("progressText");
+
+const percentage =
+    document.getElementById("percentage");
+
+const questionBox =
+    document.getElementById("questionBox");
+
+
+function showQuestion() {
+
+    const q = questions[currentQuestion];
+
+    questionBox.classList.remove("animate");
+
+    void questionBox.offsetWidth;
+
+    questionBox.classList.add("animate");
+
+
+    questionText.textContent = q.text;
+
+    questionNumber.textContent =
+        "Pertanyaan " +
+        String(currentQuestion + 1).padStart(2, "0");
+
+
+    progressText.textContent =
+        "Pertanyaan " + (currentQuestion + 1);
+
+
+    const percent =
+        ((currentQuestion + 1) / questions.length) * 100;
+
+
+    progressBar.style.width =
+        percent + "%";
+
+
+    percentage.textContent =
+        percent + "%";
+
+
+    answerButtons.innerHTML = "";
+
+
+    const yesButton =
+        document.createElement("button");
+
+    yesButton.className =
+        "answer yes";
+
+    yesButton.textContent =
+        q.yes;
+
+
+    yesButton.onclick =
+        nextQuestion;
+
+
+    const noButton =
+        document.createElement("button");
+
+    noButton.className =
+        "answer no";
+
+    noButton.textContent =
+        q.no;
+
+
+    noButton.onclick =
+        nextQuestion;
+
+
+    answerButtons.appendChild(yesButton);
+
+    answerButtons.appendChild(noButton);
+
+}
+
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+
+    if (currentQuestion >= questions.length) {
+
+        showEnding();
+
+        return;
+    }
+
+
+    showQuestion();
+
+}
+
+
+function showEnding() {
+
+    document.getElementById("quiz")
+        .style.display = "none";
+
+
+    document.getElementById("ending")
+        .style.display = "block";
+
+
+    let seconds = 8;
+
+
+    const countdown =
+        document.getElementById("countdown");
+
+
+    countdown.textContent =
+        "Membuka halaman berikutnya dalam " +
+        seconds +
+        " detik...";
+
+
+    const timer =
+        setInterval(function() {
+
+            seconds--;
+
+
+            if (seconds > 0) {
+
+                countdown.textContent =
+                    "Membuka halaman berikutnya dalam " +
+                    seconds +
+                    " detik...";
+
+            } else {
+
+                clearInterval(timer);
+
+
+                countdown.textContent =
+                    "Membuka Saweria...";
+
+
+                window.location.href =
+                    "https://saweria.co/Petertaniwara";
+
+            }
+
+        }, 1000);
+
+}
+
+
+showQuestion();
+
+</script>
+
+</body>
+  </html>
